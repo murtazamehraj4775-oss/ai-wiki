@@ -1,0 +1,72 @@
+heredoctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Wiki — Informational Guide</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#7c3aed;--muted:#9aa4b2;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071126 0%, #071833 100%);color:#e6eef6;min-height:100vh}
+    header{padding:28px 20px;display:flex;align-items:center;gap:18px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#2563eb);display:flex;align-items:center;justify-content:center;font-weight:700}
+    .container{max-width:1100px;margin:0 auto;padding:12px}
+    .hero{display:flex;gap:20px;align-items:center}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid var(--glass);padding:14px;border-radius:12px}
+    .card h3{margin:0 0 8px}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-size:12px}
+    footer{padding:28px 20px;color:var(--muted);text-align:center;margin-top:26px}
+    @media (max-width:540px){header{padding:18px} .hero{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AI</div>
+    <div class="container">
+      <div class="hero">
+        <div>
+          <h1>AI Wiki — Informational Guide</h1>
+          <p class="lead">A short, educational AI information page created by Murtaza. Provides clear info on AI tools, their best uses, and educational guidance. Not affiliated with any company.</p>
+        </div>
+      </div>
+    </div>
+  </header>  <main class="container">
+    <div class="grid" id="cards"></div><footer>
+  Created by <strong>Murtaza</strong>. Educational use only. Not affiliated with OpenAI, Google, or any AI company.
+</footer>
+
+  </main>  <script>
+    const SAMPLE = [
+      {id:'chatgpt', name:'ChatGPT', category:'chat', website:'https://chat.openai.com', summary:'ChatGPT is a conversational AI assistant by OpenAI. Best for normal chats, general assistance, and quick answers.', tags:['assistant','chat','OpenAI']},
+      {id:'gemini', name:'Gemini', category:'models', website:'https://ai.google/products/gemini', summary:'Gemini is Google DeepMind\'s multimodal AI. Best for image creation, research, and academic purposes (includes NanoBanana features).', tags:['multimodal','Google','model','research','image']},
+      {id:'perplexity', name:'Perplexity', category:'chat', website:'https://www.perplexity.ai', summary:'Perplexity AI provides concise answers from multiple sources. Best for generating ideas and quick research insights.', tags:['assistant','research','ideas']},
+      {id:'claudio', name:'Claudio', category:'tools', website:'https://claudio.ai', summary:'Claudio AI assists with creative writing and storytelling. Best for deep thinking, well-furnished replies, and narrative tasks.', tags:['creative','writing','deep']},
+      {id:'grok', name:'Grok', category:'chat', website:'https://grok.ai', summary:'Grok is a chat assistant for productivity. Best for normal conversation, task assistance, and casual chat.', tags:['assistant','productivity','chat']}
+    ];
+
+    const byId=id=>document.getElementById(id);
+    function escapeHtml(s){return String(s||'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+    function escapeAttr(s){try{return s?String(s).replace(/"/g,''):'#'}catch(e){return'#'}}
+
+    function render(list){
+      const root=byId('cards'); root.innerHTML='';
+      if(!list.length){ root.innerHTML='<div style="grid-column:1/-1;color:var(--muted);">No entries found.</div>'; return}
+      list.forEach(item=>{
+        const el=document.createElement('article'); el.className='card';
+        el.innerHTML=`<h3>${escapeHtml(item.name)}</h3>
+          <div class="meta">${escapeHtml(item.category)} • <a href="${escapeAttr(item.website)}" target="_blank" style="color:inherit;opacity:0.85;">website</a></div>
+          <div>${escapeHtml(item.summary)}</div>
+          <div class="tags" style="margin-top:8px;">${(item.tags||[]).map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>`;
+        root.appendChild(el);
+      });
+    }
+
+    (function init(){ render(SAMPLE); })();
+  </script></body>
+</html>
